@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toasty Portfolio</title>
+
+  <style>
+    /* 
+      HOW TO CHANGE IMAGES:
+      1. Put this index.html in the same folder as your images.
+      2. Rename your background image to: background.jpg
+      3. Rename your showcase images to:
+         image1.png
+         image2.png
+         image3.png
+         image4.png
+      4. Or change the filenames inside the HTML below.
+    */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      background: #050510;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(5, 5, 16, 0.72), rgba(5, 5, 16, 0.88)),
+        url("background.jpg");
+      background-size: cover;
+      background-position: center;
+      z-index: -3;
+      transform: scale(1.04);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0, 255, 255, 0.28), transparent 32%),
+        radial-gradient(circle at 80% 20%, rgba(171, 71, 255, 0.32), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(255, 72, 170, 0.20), transparent 35%);
+      z-index: -2;
+      animation: glowMove 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowMove {
+      from { opacity: 0.65; filter: blur(0px); }
+      to { opacity: 1; filter: blur(8px); }
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(8, 10, 26, 0.58);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #00e5ff, #a855f7, #ff3d9a);
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.7);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      color: #e8edff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 11px 15px;
+      border-radius: 999px;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: calc(100vh - 96px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+      padding: 44px 0 80px;
+    }
+
+    .hero-content {
+      animation: slideUp 0.8s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: #bdf7ff;
+      background: rgba(0, 229, 255, 0.10);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      font-weight: 900;
+      margin-bottom: 22px;
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.12);
+    }
+
+    h1 {
+      font-size: clamp(54px, 9vw, 118px);
+      line-height: 0.86;
+      letter-spacing: -5px;
+      margin-bottom: 22px;
+      text-shadow: 0 24px 70px rgba(0,0,0,0.75);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #00e5ff, #b16cff, #ff4fb8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 20px;
+      line-height: 1.75;
+      color: #d7ddff;
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      border: 0;
+      text-decoration: none;
+      cursor: pointer;
+      color: white;
+      font-weight: 950;
+      font-size: 16px;
+      padding: 16px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #00c8ff, #8b5cf6, #ff3d9a);
+      box-shadow: 0 20px 45px rgba(139, 92, 246, 0.42);
+      transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 28px 70px rgba(255, 61, 154, 0.45);
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: none;
+    }
+
+    .feature-card {
+      position: relative;
+      min-height: 520px;
+      border-radius: 40px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      background:
+        linear-gradient(rgba(10, 12, 30, 0.20), rgba(10, 12, 30, 0.82)),
+        url("hero-image.png");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.55);
+      animation: slideUp 1s ease 0.15s both;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(0,229,255,0.25), transparent 38%),
+        linear-gradient(315deg, rgba(255,61,154,0.23), transparent 42%);
+    }
+
+    .feature-info {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      padding: 22px;
+      border-radius: 28px;
+      background: rgba(5, 8, 20, 0.68);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .feature-info h2 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .feature-info p {
+      color: #d9e2ff;
+      line-height: 1.55;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(38px, 6vw, 74px);
+      letter-spacing: -3px;
+      line-height: 0.95;
+    }
+
+    .section-heading p {
+      max-width: 520px;
+      color: #cfd7ff;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .work-card {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      min-height: 430px;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 85px rgba(0,0,0,0.38);
+      opacity: 0;
+      transform: translateY(35px);
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 28%;
+    }
+
+    .work-card:nth-child(even) {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .work-card:nth-child(even) .work-image {
+      order: 2;
+    }
+
+    .work-image {
+      min-height: 430px;
+      background: #111827;
+      overflow: hidden;
+    }
+
+    .work-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.45s ease;
+    }
+
+    .work-card:hover img {
+      transform: scale(1.075);
+      filter: brightness(1.08) saturate(1.12);
+    }
+
+    .work-info {
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .number {
+      color: #67e8f9;
+      font-weight: 950;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .work-info h3 {
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .work-info p {
+      color: #d6dcff;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #e9ecff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .contact-card {
+      text-align: center;
+      padding: 58px 24px;
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(0,229,255,0.14), rgba(255,61,154,0.13)),
+        rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 35px 90px rgba(0,0,0,0.36);
+    }
+
+    .contact-card h2 {
+      font-size: clamp(42px, 7vw, 82px);
+      letter-spacing: -4px;
+      margin-bottom: 16px;
+    }
+
+    .contact-card p {
+      color: #dce3ff;
+      font-size: 19px;
+      line-height: 1.7;
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      padding: 35px 0 50px;
+      color: #aeb9e8;
+      text-align: center;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-7px) rotate(7deg); }
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card {
+        min-height: 420px;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 16px;
+      }
+
+      .work-card,
+      .work-card:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+
+      .work-card:nth-child(even) .work-image {
+        order: 0;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-links {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      .feature-card {
+        min-height: 360px;
+        border-radius: 28px;
+      }
+
+      .work-card {
+        border-radius: 26px;
+      }
+
+      .work-image {
+        min-height: 320px;
+      }
+
+      .work-info {
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="brand-mark">⬢</div>
+          <span>TOASTY</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#work">Images</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">✨ Roblox Creator Portfolio</div>
+
+        <h1>
+          Builds that<br>
+          <span class="gradient-text">stand out.</span>
+        </h1>
+
+        <p>
+          Welcome to my portfolio. I create clean, stylish Roblox assets, scenes, and showcase-ready
+          visuals made to look impressive, polished, and memorable.
+        </p>
+
+        <div class="actions">
+          <a class="btn" href="#work">View My Work →</a>
+          <a class="btn secondary" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-info">
+          <h2>Featured Showcase</h2>
+          <p>Change this picture by replacing <b>hero-image.png</b> with your own image.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-heading">
+        <h2>Image <span class="gradient-text">Gallery</span></h2>
+        <p>
+          Vertical showcase layout. Replace the image files with your Roblox screenshots, builds,
+          models, thumbnails, or commissions.
+        </p>
+      </div>
+
+    -- 1  <div class="gallery">
+        <article class="work-card">
+          <div class="work-image">
+            <img src="PS5TEXT.png" alt="Low Polly car">
+          </div>
+          <div class="work-info">
+            <div class="number">PROJECT 01</div>
+            <h3>Premium Showcase</h3>
+            <p>A this is one of my first cars. Replace <b>image1.png</b> with your own file.</p>
+            <div class="tag-row">
+              <span class="tag">Roblox</span>
+              <span class="tag">Showcase</span>
+              <span class="tag">Portfolio</span>
+            </div>
+          </div>
+        </article>
+
+    -- 2   <article class="work-card">
+          <div class="work-image">
+            <img src="eu.png" alt="Roblox showcase image 2">
+          </div>
+          <div class="work-info">
+            <div class="number">PROJECT 02</div>
+            <h3>Detailed Scene</h3>
+            <p>Use this area to show another build, map, model, thumbnail, or asset preview.</p>
+            <div class="tag-row">
+            </div>
+          </div>
+        </article>
+
+    -- 3  <article class="work-card">
+          <div class="work-image">
+            <img src="image3.png" alt="Roblox showcase image 3">
+          </div>
+          <div class="work-info">
+            <div class="number">PROJECT 03</div>
+            <h3>Strong Visuals</h3>
+            <p>This vertical layout makes each image feel bigger, cleaner, and more professional.</p>
+            <div class="tag-row">
+              <span class="tag">Design</span>
+              <span class="tag">Gallery</span>
+              <span class="tag">Modern</span>
+            </div>
+          </div>
+        </article>
+
+    -- 4   <article class="work-card">
+          <div class="work-image">
+            <img src="image4.png" alt="Roblox showcase image 4">
+          </div>
+          <div class="work-info">
+            <div class="number">PROJECT 04</div>
+            <h3>Final Highlight</h3>
+            <p>Add as many more project cards as you want by copying this block and changing the image name.</p>
+            <div class="tag-row">
+              <span class="tag">Highlight</span>
+              <span class="tag">Roblox Work</span>
+              <span class="tag">Custom</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-card">
+        <h2>Like what you <span class="gradient-text">see?</span></h2>
+        <p>
+          This is where you can add your Discord, Roblox username, email, or commission info.
+          Replace this text with your real contact details.
+        </p>
+
+        <a class="btn" href="#home">Back to Top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Toasty Portfolio. Built for Roblox showcases.
+    </div>
+  </footer>
+</body>
+</html>
